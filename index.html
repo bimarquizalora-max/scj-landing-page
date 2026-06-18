@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SYDNEY CUSTOM JOINERY // SCJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --card: #12121a;
+    --muted: #1c1c2e;
+    --fg: #e0e0e0;
+    --fg-muted: #6b7280;
+    --accent: #00ff88;
+    --accent-sec: #ff00ff;
+    --accent-tri: #00d4ff;
+    --border: #2a2a3a;
+    --destructive: #ff3366;
+    --glow-sm: 0 0 3px #00ff88, 0 0 6px #00ff8830;
+    --glow: 0 0 5px #00ff88, 0 0 10px #00ff8840;
+    --glow-lg: 0 0 10px #00ff88, 0 0 20px #00ff8860, 0 0 40px #00ff8830;
+    --glow-sec: 0 0 5px #ff00ff, 0 0 20px #ff00ff60;
+    --glow-tri: 0 0 5px #00d4ff, 0 0 20px #00d4ff60;
+    --chamfer: polygon(0 12px, 12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px));
+    --chamfer-sm: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.18) 2px, rgba(0,0,0,0.18) 4px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ── NAV ─────────────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 0;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-decoration: none;
+    text-shadow: var(--glow-sm);
+  }
+
+  .nav-logo span { color: var(--fg-muted); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    text-decoration: none;
+    transition: color 150ms, text-shadow 150ms;
+  }
+
+  .nav-links a:hover { color: var(--accent); text-shadow: var(--glow-sm); }
+
+  @media (max-width: 768px) { .nav-links { display: none; } }
+
+  .nav-cta {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    padding: 0.45rem 1.1rem;
+    clip-path: var(--chamfer-sm);
+    transition: all 150ms;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: var(--glow);
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 7rem 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,255,136,0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(255,0,255,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-hud { display: none; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '//';
+    color: var(--fg-muted);
+  }
+
+  .hero h1 {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero h1 .line1 {
+    display: block;
+    color: var(--fg);
+  }
+
+  .hero h1 .line2 {
+    display: block;
+    color: var(--accent);
+    text-shadow: var(--glow-lg);
+    animation: rgbShift 4s ease-in-out infinite;
+    position: relative;
+  }
+
+  .hero h1 .line2::before,
+  .hero h1 .line2::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    opacity: 0;
+    animation: glitchReveal 8s infinite;
+  }
+
+  .hero h1 .line2::before {
+    color: var(--accent-sec);
+    animation-delay: 0s;
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+  }
+
+  .hero h1 .line2::after {
+    color: var(--accent-tri);
+    animation-delay: 0.05s;
+    clip-path: polygon(0 65%, 100% 65%, 100% 80%, 0 80%);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--fg-muted);
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-sub .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    background: var(--accent);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    border: none;
+    padding: 0.85rem 2rem;
+    clip-path: var(--chamfer-sm);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 150ms;
+    box-shadow: var(--glow);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    box-shadow: var(--glow-lg);
+  }
+
+  .btn-outline {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 0.85rem 2rem;
+    clip-path: var(--chamfer-sm);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 150ms;
+  }
+
+  .btn-outline:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: var(--glow-sm);
+  }
+
+  /* ── HUD PANEL ─────────────────────────────────────────────── */
+  .hero-hud {
+    position: relative;
+  }
+
+  .hud-card {
+    background: rgba(18,18,26,0.8);
+    border: 1px solid rgba(0,255,136,0.3);
+    clip-path: var(--chamfer);
+    padding: 1.5rem;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--glow-sm);
+    position: relative;
+  }
+
+  .hud-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,255,136,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hud-corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--accent);
+    border-style: solid;
+  }
+
+  .hud-corner.tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+  .hud-corner.tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+  .hud-corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+  .hud-corner.br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+  .hud-header {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .hud-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(42,42,58,0.6);
+  }
+
+  .hud-stat:last-child { border-bottom: none; }
+
+  .hud-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--fg-muted);
+  }
+
+  .hud-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: var(--glow-sm);
+  }
+
+  .hud-value.sec { color: var(--accent-tri); text-shadow: var(--glow-tri); }
+
+  /* ── STATS BAR ─────────────────────────────────────────────── */
+  .stats-bar {
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  @media (max-width: 640px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  @media (max-width: 640px) {
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(3),
+    .stat-item:nth-child(4) { border-top: 1px solid var(--border); }
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 2.5rem;
+    color: var(--accent);
+    text-shadow: var(--glow);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-top: 0.25rem;
+  }
+
+  /* ── SECTION HEADER ────────────────────────────────────────── */
+  .section-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: var(--fg);
+    margin-bottom: 1rem;
+  }
+
+  .section-title span { color: var(--accent); }
+
+  .section-body {
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    max-width: 560px;
+  }
+
+  /* ── SERVICES ──────────────────────────────────────────────── */
+  .services { padding: 6rem 0; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    transform: skewY(-0.5deg);
+  }
+
+  @media (max-width: 900px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 580px) {
+    .services-grid { grid-template-columns: 1fr; transform: none; }
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    clip-path: var(--chamfer);
+    padding: 2rem;
+    transition: all 300ms;
+    transform: skewY(0.5deg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,255,136,0.03) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+
+  .service-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+    transform: skewY(0.5deg) translateY(-3px);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--accent);
+    clip-path: var(--chamfer-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    background: rgba(0,255,136,0.06);
+    font-size: 1.1rem;
+  }
+
+  .service-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc {
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    line-height: 1.8;
+    letter-spacing: 0.03em;
+  }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(0,255,136,0.3);
+    padding: 0.25rem 0.65rem;
+    clip-path: var(--chamfer-sm);
+  }
+
+  /* ── ABOUT / TERMINAL ──────────────────────────────────────── */
+  .about { padding: 6rem 0; background: var(--muted); position: relative; }
+
+  .about::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  .terminal-window {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    clip-path: var(--chamfer);
+    position: relative;
+    box-shadow: var(--glow-sm);
+  }
+
+  .terminal-header {
+    background: var(--card);
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.red { background: #ff3366; }
+  .dot.yellow { background: #ffaa00; }
+  .dot.green { background: var(--accent); box-shadow: var(--glow-sm); }
+
+  .terminal-title {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--fg-muted);
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    line-height: 2;
+  }
+
+  .term-line { color: var(--fg-muted); }
+  .term-prompt { color: var(--accent); }
+  .term-cmd { color: var(--fg); }
+  .term-comment { color: #3a5a4a; }
+  .term-out { color: var(--accent-tri); }
+  .term-err { color: var(--destructive); }
+  .term-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 0.9em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+  }
+
+  /* ── PROCESS ───────────────────────────────────────────────── */
+  .process { padding: 6rem 0; }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 3.5rem;
+    background: var(--border);
+    border: 1px solid var(--border);
+    clip-path: var(--chamfer);
+  }
+
+  @media (max-width: 900px) {
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .process-steps { grid-template-columns: 1fr; }
+  }
+
+  .step {
+    background: var(--card);
+    padding: 2.5rem 1.75rem;
+    position: relative;
+    transition: background 300ms;
+  }
+
+  .step:hover { background: var(--muted); }
+
+  .step-num {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 3rem;
+    color: rgba(0,255,136,0.1);
+    line-height: 1;
+    margin-bottom: 1rem;
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+  }
+
+  .step-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .step-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg);
+    margin-bottom: 0.75rem;
+  }
+
+  .step-desc {
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+    line-height: 1.8;
+  }
+
+  /* ── TESTIMONIALS ──────────────────────────────────────────── */
+  .testimonials { padding: 6rem 0; background: var(--muted); position: relative; overflow: hidden; }
+
+  .testimonials::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,0,255,0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  @media (max-width: 900px) { .testi-grid { grid-template-columns: 1fr; } }
+
+  .testi-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    clip-path: var(--chamfer);
+    padding: 2rem;
+    position: relative;
+    transition: all 300ms;
+  }
+
+  .testi-card:hover {
+    border-color: rgba(0,212,255,0.4);
+    box-shadow: var(--glow-tri);
+  }
+
+  .testi-quote {
+    font-size: 0.85rem;
+    color: var(--fg);
+    line-height: 1.9;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(0,212,255,0.4);
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .testi-avatar {
+    width: 36px;
+    height: 36px;
+    background: var(--muted);
+    border: 1px solid var(--accent-tri);
+    clip-path: var(--chamfer-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--accent-tri);
+    flex-shrink: 0;
+  }
+
+  .testi-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--fg);
+    text-transform: uppercase;
+  }
+
+  .testi-role {
+    font-size: 0.68rem;
+    color: var(--fg-muted);
+    letter-spacing: 0.1em;
+    margin-top: 0.1rem;
+  }
+
+  /* ── CTA ───────────────────────────────────────────────────── */
+  .cta-section {
+    padding: 6rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,255,136,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-box {
+    background: var(--card);
+    border: 1px solid rgba(0,255,136,0.3);
+    clip-path: var(--chamfer);
+    padding: 4rem 3rem;
+    text-align: center;
+    position: relative;
+    box-shadow: var(--glow-sm);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .cta-box .hud-corner { width: 16px; height: 16px; }
+  .cta-box .hud-corner.tl { top: 8px; left: 8px; }
+  .cta-box .hud-corner.tr { top: 8px; right: 8px; }
+  .cta-box .hud-corner.bl { bottom: 8px; left: 8px; }
+  .cta-box .hud-corner.br { bottom: 8px; right: 8px; }
+
+  .cta-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .cta-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-transform: uppercase;
+    color: var(--fg);
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .cta-title span {
+    color: var(--accent);
+    text-shadow: var(--glow);
+  }
+
+  .cta-sub {
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.06em;
+    line-height: 1.8;
+  }
+
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ─────────────────────────────────────────────────── */
+  footer {
+    padding: 3rem 0 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  @media (max-width: 768px) {
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+
+  @media (max-width: 480px) {
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+  .footer-brand {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-shadow: var(--glow-sm);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    max-width: 280px;
+  }
+
+  .footer-heading {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .footer-links { list-style: none; }
+
+  .footer-links li { margin-bottom: 0.5rem; }
+
+  .footer-links a {
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 150ms;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+  }
+
+  .footer-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: var(--fg-muted);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: var(--glow-sm);
+    animation: blink 2s step-end infinite;
+  }
+
+  /* ── ANIMATIONS ─────────────────────────────────────────────── */
+  @keyframes blink { 50% { opacity: 0; } }
+
+  @keyframes rgbShift {
+    0%, 100% { text-shadow: 0 0 10px rgba(0,255,136,0.5), -1px 0 #ff00ff40, 1px 0 #00d4ff40; }
+    25% { text-shadow: 0 0 15px rgba(0,255,136,0.7), -2px 0 #ff00ff50, 2px 0 #00d4ff50; }
+    50% { text-shadow: 0 0 10px rgba(0,255,136,0.5), 1px 0 #ff00ff40, -1px 0 #00d4ff40; }
+    75% { text-shadow: 0 0 20px rgba(0,255,136,0.8), 0px 0 #ff00ff60, 0px 0 #00d4ff60; }
+  }
+
+  @keyframes glitchReveal {
+    0%, 85%, 100% { opacity: 0; transform: translate(0); }
+    87% { opacity: 0.6; transform: translate(-3px, 0); }
+    89% { opacity: 0; transform: translate(3px, 0); }
+    91% { opacity: 0.5; transform: translate(-2px, 1px); }
+    93% { opacity: 0; }
+  }
+
+  @keyframes scanMove {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+
+  .scanline-beam {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: linear-gradient(transparent, rgba(0,255,136,0.012), transparent);
+    pointer-events: none;
+    z-index: 9998;
+    animation: scanMove 8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .hero h1 .line2 { text-shadow: 0 0 10px rgba(0,255,136,0.5); }
+  }
+
+  /* ── UTILITY ────────────────────────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent);
+    opacity: 0.3;
+    margin: 0;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    clip-path: var(--chamfer-sm);
+  }
+</style>
+</head>
+<body>
+
+<div class="scanline-beam"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <a class="nav-logo" href="#">SCJ<span> //</span> SYDNEY CUSTOM JOINERY</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Projects</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero grid-bg container" style="max-width:100%; padding-left:0; padding-right:0;">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="hero-eyebrow">SYDNEY, NSW // EST. &amp; OPERATING</p>
+        <h1>
+          <span class="line1">PRECISION</span>
+          <span class="line1">BUILT WITH</span>
+          <span class="line2" data-text="INTENT">INTENT</span>
+        </h1>
+        <p class="hero-sub">
+          Custom joinery engineered to spec — kitchens, wardrobes, cabinetry, and commercial fitouts delivered on time and built to last. No off-the-shelf compromises.<span class="cursor"></span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#contact">Request a Quote</a>
+          <a class="btn-outline" href="#services">View Services</a>
+        </div>
+        <div class="tag-list" style="margin-top:2rem;">
+          <span class="tag">Residential</span>
+          <span class="tag">Commercial</span>
+          <span class="tag">Builders &amp; Developers</span>
+          <span class="tag">Custom Spec</span>
+          <span class="tag">Sydney Metro</span>
+        </div>
+      </div>
+
+      <div class="hero-hud">
+        <div class="hud-card">
+          <div class="hud-corner tl"></div>
+          <div class="hud-corner tr"></div>
+          <div class="hud-corner bl"></div>
+          <div class="hud-corner br"></div>
+          <div class="hud-header">
+            <span>SCJ // STATUS FEED</span>
+            <span style="color:var(--accent);">● LIVE</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">CURRENT CAPACITY</span>
+            <span class="hud-value">ACCEPTING</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">LEAD TIME</span>
+            <span class="hud-value">3–5 WKS</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">SERVICE AREA</span>
+            <span class="hud-value sec">SYDNEY METRO</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">SPECIALITY</span>
+            <span class="hud-value sec">CUSTOM JOINERY</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">QUOTE RESPONSE</span>
+            <span class="hud-value">&lt; 24 HRS</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">BUILDER PRICING</span>
+            <span class="hud-value">AVAILABLE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">Projects Completed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Years in Sydney</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Custom Fabrication</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">48h</span>
+        <span class="stat-label">Quote Turnaround</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <p class="section-eyebrow">// CAPABILITIES.LIST</p>
+    <h2 class="section-title">What We <span>Build</span></h2>
+    <p class="section-body">
+      Every piece is designed around your space, your brief, and your timeline. We work directly with builders, developers, and homeowners across Sydney to deliver joinery that holds up in the real world.
+    </p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🪵</div>
+        <p class="service-name">Kitchen Joinery</p>
+        <p class="service-desc">Full kitchen fabrication — from carcasses to custom benchtops, overhead cabinets, and island units. Specified to your architect's plans or designed from scratch.</p>
+        <span class="service-tag">Residential / Reno</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🚪</div>
+        <p class="service-name">Wardrobes &amp; Storage</p>
+        <p class="service-desc">Walk-in robes, built-in wardrobes, pantry units, and laundry storage — engineered to maximise every millimetre of your space.</p>
+        <span class="service-tag">Custom Fit</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <p class="service-name">Commercial Fitouts</p>
+        <p class="service-desc">Reception counters, retail displays, office joinery, and hospitality fitouts. Spec-driven, on schedule, and built to handle daily commercial wear.</p>
+        <span class="service-tag">Builder Pricing</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📐</div>
+        <p class="service-name">Bathroom Vanities</p>
+        <p class="service-desc">Custom vanity units tailored to your bathroom dimensions and aesthetic — floating or floor-mounted, with integrated or undermount basins.</p>
+        <span class="service-tag">Waterproof Finish</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🪑</div>
+        <p class="service-name">Entertainment &amp; Living</p>
+        <p class="service-desc">TV units, study nooks, display cabinetry, and bespoke shelving. Built-in furniture that becomes part of the architecture of your home.</p>
+        <span class="service-tag">Bespoke Design</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <p class="service-name">Builder &amp; Developer Supply</p>
+        <p class="service-desc">Reliable supply partner for volume builders — consistent quality, competitive trade pricing, and delivery coordination across multiple sites.</p>
+        <span class="service-tag">Trade Welcome</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT / TERMINAL -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">SCJ — company_profile.sh</span>
+        </div>
+        <div class="terminal-body">
+          <p class="term-line"><span class="term-prompt">lora@scj:~$</span> <span class="term-cmd">cat about.txt</span></p>
+          <p class="term-line">&nbsp;</p>
+          <p class="term-line term-comment"># Sydney Custom Joinery</p>
+          <p class="term-line"><span class="term-out">NAME:</span>      Sydney Custom Joinery</p>
+          <p class="term-line"><span class="term-out">FOUNDED:</span>   Sydney, NSW</p>
+          <p class="term-line"><span class="term-out">FOCUS:</span>     Residential &amp; Commercial</p>
+          <p class="term-line"><span class="term-out">OWNER:</span>     Lora Arquiza</p>
+          <p class="term-line">&nbsp;</p>
+          <p class="term-line term-comment"># Capabilities</p>
+          <p class="term-line"><span class="term-out">KITCHENS:</span>  ████████████ 100%</p>
+          <p class="term-line"><span class="term-out">WARDROBES:</span> ████████████ 100%</p>
+          <p class="term-line"><span class="term-out">COMMERCIAL:</span>████████████ 100%</p>
+          <p class="term-line"><span class="term-out">BATHROOMS:</span> ████████████ 100%</p>
+          <p class="term-line">&nbsp;</p>
+          <p class="term-line term-comment"># Service Area</p>
+          <p class="term-line"><span class="term-out">ZONE:</span>      Greater Sydney Metro</p>
+          <p class="term-line"><span class="term-out">STATUS:</span>    <span style="color:var(--accent);">ACCEPTING NEW PROJECTS</span></p>
+          <p class="term-line">&nbsp;</p>
+          <p class="term-line"><span class="term-prompt">lora@scj:~$</span> <span class="term-cursor"></span></p>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-eyebrow">// ABOUT.SCJ</p>
+        <h2 class="section-title">Built on <span>Craft</span></h2>
+        <p class="section-body" style="margin-bottom:1.5rem;">
+          Sydney Custom Joinery is a trade-focused joinery business run by people who care about doing the job right. We work closely with builders, developers, architects, and homeowners to deliver custom joinery that fits — not just in the space, but in the timeline and the budget.
+        </p>
+        <p class="section-body" style="margin-bottom:1.5rem;">
+          Every job starts with listening. We spec from your drawings, work around your site schedule, and keep you in the loop. No surprises on delivery day.
+        </p>
+        <p class="section-body">
+          We know builders need a reliable supplier, not another headache. That's why we focus on clear quoting, consistent quality, and showing up on time.
+        </p>
+        <div style="margin-top:2rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a class="btn-primary" href="#contact">Talk to Us</a>
+          <a class="btn-outline" href="#process">Our Process →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <p class="section-eyebrow">// WORKFLOW.SEQUENCE</p>
+    <h2 class="section-title">How It <span>Works</span></h2>
+    <p class="section-body">From first contact to final install — a simple, no-fuss process built around your schedule.</p>
+    <div class="process-steps">
+
+      <div class="step">
+        <span class="step-num">01</span>
+        <p class="step-badge">// INITIATE</p>
+        <p class="step-title">Brief &amp; Scope</p>
+        <p class="step-desc">Tell us about the project — plans, timeline, budget range. The more detail, the better the quote.</p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">02</span>
+        <p class="step-badge">// QUOTE</p>
+        <p class="step-title">Fast Pricing</p>
+        <p class="step-desc">We turn around detailed, itemised quotes within 48 hours. No mystery pricing, no hidden costs.</p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">03</span>
+        <p class="step-badge">// BUILD</p>
+        <p class="step-title">Fabrication</p>
+        <p class="step-desc">Production begins on approval. We keep you updated throughout and flag any issues early — not late.</p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">04</span>
+        <p class="step-badge">// DELIVER</p>
+        <p class="step-title">Install &amp; Complete</p>
+        <p class="step-desc">Delivery and install coordinated around your site. We don't leave until it's right.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <p class="section-eyebrow">// CLIENT.LOGS</p>
+    <h2 class="section-title">What Builders <span>Say</span></h2>
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <p class="testi-quote">
+          "SCJ has been our go-to joinery supplier for three years running. Consistent quality, they always hit the schedule, and Lora is straight up with pricing from day one."
+        </p>
+        <div class="testi-author">
+          <div class="testi-avatar">MJ</div>
+          <div>
+            <p class="testi-name">Michael J.</p>
+            <p class="testi-role">Director // Residential Builder, Inner West</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <p class="testi-quote">
+          "Had a tight timeline on a DA-approved reno and SCJ came through. Kitchen, laundry, and two bathrooms — all done to spec and on time. Would not use anyone else."
+        </p>
+        <div class="testi-author">
+          <div class="testi-avatar">SA</div>
+          <div>
+            <p class="testi-name">Sarah A.</p>
+            <p class="testi-role">Homeowner // North Shore renovation</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <p class="testi-quote">
+          "Trade pricing is competitive and the communication is better than most subbies we deal with. Clear quotes, no surprises on site. That's all we ask for."
+        </p>
+        <div class="testi-author">
+          <div class="testi-avatar">DP</div>
+          <div>
+            <p class="testi-name">Daniel P.</p>
+            <p class="testi-role">Project Manager // Commercial Developer</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box">
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+      <p class="cta-label">// INITIATE CONTACT</p>
+      <h2 class="cta-title">Ready to <span>Build</span>?</h2>
+      <p class="cta-sub">
+        Send us your plans or a brief rundown of the project. We'll come back within 24 hours with questions or a quote — whichever is faster.
+      </p>
+      <div class="cta-actions">
+        <a class="btn-primary" href="mailto:bim.arquiza.lora@gmail.com?subject=SCJ%20Quote%20Request">Email a Brief</a>
+        <a class="btn-outline" href="tel:+61">Call Us</a>
+      </div>
+      <p style="margin-top:2rem; font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:0.2em; color:var(--fg-muted); text-transform:uppercase;">
+        &gt; Currently accepting new residential &amp; commercial projects
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">SCJ</p>
+        <p class="footer-tagline">
+          Sydney Custom Joinery — precision-built kitchens, wardrobes, and commercial cabinetry for builders and homeowners across the Sydney metro.
+        </p>
+      </div>
+      <div>
+        <p class="footer-heading">// Services</p>
+        <ul class="footer-links">
+          <li><a href="#services">Kitchen Joinery</a></li>
+          <li><a href="#services">Wardrobes</a></li>
+          <li><a href="#services">Commercial Fitouts</a></li>
+          <li><a href="#services">Bathroom Vanities</a></li>
+          <li><a href="#services">Builder Supply</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">// Navigate</p>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#testimonials">Projects</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">// Contact</p>
+        <ul class="footer-links">
+          <li><a href="mailto:bim.arquiza.lora@gmail.com">Email Us</a></li>
+          <li><a href="#">Sydney, NSW</a></li>
+          <li><a href="#">Builder Pricing Available</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Sydney Custom Joinery // All rights reserved</p>
+      <div class="footer-status">
+        <span class="status-dot"></span>
+        <span>Systems online // Accepting new projects</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
